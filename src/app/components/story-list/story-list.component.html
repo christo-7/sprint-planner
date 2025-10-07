@@ -1,0 +1,50 @@
+<div class="p-6 bg-gray-50 min-h-screen">
+  <div class="flex justify-between items-center mb-6">
+    <h2 class="text-3xl font-bold text-gray-800">Stories</h2>
+    <div class="flex gap-3">
+      <button (click)="goToAddStory()"
+        class="bg-slate-700 text-white px-4 py-2 rounded-lg hover:bg-slate-600 transition-colors font-medium shadow">
+        Add Story
+      </button>
+      <button *ngIf="stories.length"  (click)="goToSprintCalculator()"
+        class="bg-slate-700 text-white px-4 py-2 rounded-lg hover:bg-slate-600 transition-colors font-medium shadow">
+        Sprint Calculator
+      </button>
+      <button *ngIf="stories.length" 
+              (click)="clearAllStories()"
+              class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors font-medium shadow">
+        Clear All Stories
+      </button>
+    </div>
+  </div>
+  
+  <div *ngIf="stories.length; else empty">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div *ngFor="let story of stories; let i = index" 
+           class="bg-slate-700 text-white p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow">
+        <div class="flex justify-between items-start mb-3">
+          <h3 class="font-bold text-xl">{{ story.name }}</h3>
+          <div class="flex items-center gap-2">
+            <span class="bg-slate-500 px-2 py-1 rounded text-xs font-medium">
+              {{ story.point }} pts
+            </span>
+            <button (click)="deleteStory(i)"
+                    class="bg-red-600 hover:bg-red-700 text-white px-2 py-1 rounded text-xs font-medium transition-colors"
+                    title="Delete story">
+              Delete
+            </button>
+          </div>
+        </div>
+        <p class="text-sm text-gray-300 leading-relaxed">
+          {{ story.description }}
+        </p>
+      </div>
+    </div>
+  </div>
+  
+  <ng-template #empty>
+    <div class="bg-white p-8 rounded-lg shadow text-center">
+      <p class="text-gray-500 italic">No stories added yet.</p>
+    </div>
+  </ng-template>
+</div>
